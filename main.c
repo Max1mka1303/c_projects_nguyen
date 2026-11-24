@@ -64,7 +64,7 @@ int main(void){
                 break;
             case 'd':
                 if (filled == 0) {
-                    printf("Массив пуст");
+                    printf("Массив пуст\n");
                     break;
                 }
                 int max_v = 0, min_v = 0;

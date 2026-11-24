@@ -1,10 +1,10 @@
 #include "myarrfunc.h"
 
-int max_min(int *arrptr, size_t n, int *max, int *min) {
-    *min = *arrptr;
-    *max = *arrptr;
+int max_min(int *arr, size_t n, int *max, int *min) {
+    *min = *arr;
+    *max = *arr;
     for (size_t i = 1; i < n; i++) {
-        int *current = (arrptr + i);
+        int *current = (arr + i);
         if (*current < *min) {
             *min = *current;
         }
@@ -15,20 +15,20 @@ int max_min(int *arrptr, size_t n, int *max, int *min) {
     return 0;
 }
 
-double count_average(int *arrptr, size_t n) {
+double count_average(int *arr, size_t n) {
     long long sum = 0;
     for (size_t i = 0; i < n; i++) {
-        sum += *(arrptr + i);
+        sum += *(arr + i);
     }
     return (double)sum / n;
     }
 
-int sum_below_avg(int *arrptr, size_t n) {
-    double avg = count_average(arrptr, n);
+int sum_below_avg(int *arr, size_t n) {
+    double avg = count_average(arr, n);
     int sum = 0;
     for (size_t i = 0; i < n; i++) {
-        if (*(arrptr + i) < avg) {
-            sum += *(arrptr + i);
+        if (*(arr + i) < avg) {
+            sum += *(arr + i);
         }
     }
     return sum;
