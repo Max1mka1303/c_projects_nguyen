@@ -1,38 +1,42 @@
 #include <stdio.h>
-#include "myarrfunc.h"
+#include "matrixfunc.h"
 
-#define maxsz 100
+#define MAXR 10
+#define MAXC 10
 
 int main(void){
-    int arr[maxsz] = {0};
-    size_t n = 0;
+    int mat[MAXR][MAXC] = {0};
+    size_t rows = 0, cols = 0; 
     int sized = 0;
     int filled = 0;
+    int ch;
     while (1){
-        printf("a   Задать размер массива \n");
-        printf("b   Заполнить массив \n");
-        printf("c   Представление массива (значения, адреса) \n");
-        printf("d   Определение максимального и минимального значения массива \n");
-        printf("e   Вычисление среднего арифметического элементов всего массива \n");
-        printf("f   Вычисление суммы элементов, значения которых ниже среднего значения массива \n");
+        printf("a   Задать размер матрицы \n");
+        printf("b   Заполнить матрицу \n");
+        printf("c   Представление матрицы (значения, адреса) \n");
+        printf("d   Среднее арифметическое строки матрицы \n");
+        printf("e   Определение кол-ва отрицательных элементов матрицы \n");
+        printf("f   Поиск значения последнего положительного элемента матрицы при обходе по строкам \n");
         printf("g   Выход \n"); 
 
         char ent;
         if (scanf(" %c", &ent) != 1) {
             break;
         }
+        while ((ch = getchar()) != '\n' && ch != EOF); // Очистка буфера ввода
         switch (ent){
             case 'a':
-                printf("Введите размер(от 1 до %d): ", maxsz);
-                if (scanf("%zu", &n) == 1 && n >= 1 && n <= maxsz){
+                printf("Введите размер строк(от 1 до %d) и столбцов(от 1 до %d): ", MAXR, MAXC);
+                if (scanf("%zu %zu", &rows, &cols) == 2 && rows >= 1 && rows <= MAXR && cols >= 1 && cols <= MAXC){
                     sized = 1;
                     filled = 0;
-                    printf("Размер установлен: %zu\n", n);
+                    printf("Размер установлен: %zu x %zu\n", rows, cols);
                 } 
                 else {
                     printf("Неверный размер\n");
                     break;
                 }
+                while ((ch = getchar()) != '\n' && ch != EOF);
                 break;
             case 'b':
                 if (sized == 0){
@@ -40,62 +44,60 @@ int main(void){
                     break;
                 }
                 filled = 1;
-                printf("Введите %zu элементов массива: \n", n);
-                for (size_t i = 0; i < n; i++){
-                    printf("Элемент %zu: ", i);
-                    if (scanf("%d", &arr[i]) != 1){
-                        printf("Ошибка ввода\n");
+                for (size_t i = 0; i < rows; i++){
+                    for (size_t j = 0; j < cols; j++){
+                        printf("Элемент [%zu][%zu]: ", i, j);
+                        if (scanf("%d", mat[0] + i * cols + j) != 1){
+                            printf("Ошибка ввода\n");
+                            filled = 0;
+                            break;
+                        }
+                    }
+                    if (filled == 0){
                         break;
                     }
                 }
-                while (getchar() != '\n');
+                while ((ch = getchar()) != '\n' && ch != EOF);
                 break;
             case 'c':
                 if (filled == 0){
-                    printf("Массив пуст\n");
+                    printf("Матрица пуста\n");
                     break;
                 }
                 else{
-                    printf("Элементы массива:\n");
-                    for (size_t i = 0; i < n; i++){
-                        printf("Значение %d, Адрес %p\n", *(arr + i), (void *)(arr + i));
+                    printf("Элементы матрицы:\n");
+                    for (size_t i = 0; i < rows; i++){
+                        for (size_t j = 0; j < cols; j++){
+                            printf("%d(%p)\n", *(mat[0] + i * cols + j), (mat[0] + i * cols + j));
+                        }
                     }
                 }
                 break;
             case 'd':
                 if (filled == 0) {
-                    printf("Массив пуст\n");
+                    printf("Матрица пуста\n");
                     break;
                 }
-                int max_v = 0, min_v = 0;
-                if (max_min(arr, n, &max_v, &min_v) == 0){
-                    printf("Минимальное: %d\n", min_v);
-                    printf("Mаксимальное: %d\n", max_v);
-                }
-                else{
-                    printf("Ошибка\n");
-                }
+                avg_row(mat[0], rows, cols);
                 break;
             case 'e':
                 if(filled == 0){
                     printf("Массив пуст\n");
                     break;
                 }
-                else {
-                    double avg = count_average(arr, n);
-                    printf("Среднее значение %.2f\n", avg);
-                }
+                printf("Количество отрицательных элементов: %d\n", below_zero_mat(mat[0], rows, cols));
                 break;
             case 'f':
                 if (filled == 0){
                     printf("Массив пуст\n");
                     break;
                 }
+                int last_pos = 0;
+                if (above_zero_row(mat[0], rows, cols, &last_pos) == 0){
+                    printf("Последний положительный элемент: %d\n", last_pos);
+                }
                 else {
-                    double avg = count_average(arr, n);
-                    int sum = sum_below_avg(arr, n);
-                    printf("Среднее значение: %.2f\n", avg);
-                    printf("Сумма ниже среднего: %d\n", sum);
+                    printf("Положительных элементов нет\n");
                 }
                 break;
             case 'g':
